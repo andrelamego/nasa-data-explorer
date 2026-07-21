@@ -23,6 +23,13 @@ and data. The application features a modern, space-themed interface with smooth 
     - Tries the archived NASA Mars Rover Photos API first
     - Falls back to the official NASA Image and Video Library when the rover endpoint is unavailable
     - Supports pagination, loading states, empty states and local response caching
+- **Earth EPIC Gallery**: Explore full-disc Earth imagery captured by DSCOVR's EPIC camera
+    - Natural and enhanced imagery collections
+    - Timeline viewer with scrubber and autoplay timelapse
+    - Natural/enhanced image comparison with split slider
+    - Latest captures and date-based browsing with centroid coordinates
+    - Available-date index with previous/next navigation
+    - API mirror fallback to the official EPIC endpoint when `api.nasa.gov` is rate-limited
 
 ### NASA API Opportunities
 
@@ -36,7 +43,7 @@ and data. The application features a modern, space-themed interface with smooth 
 ### Planned Features
 
 - **NEO (Near Earth Objects)**: Track asteroids and comets near Earth
-- **Earth Imagery**: View satellite images of Earth
+- **DONKI Space Weather**: Follow solar flares, CMEs and geomagnetic events
 
 ## Tech Stack
 

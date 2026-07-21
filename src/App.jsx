@@ -6,7 +6,7 @@ import HomePage from "./pages/HomePage";
 import ApodPage from "./pages/ApodPage";
 import MarsPage from "./pages/MarsPage";
 // import NeoPage from "./pages/NeoPage";
-// import EarthPage from "./pages/EarthPage";
+import EarthPage from "./pages/EarthPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 export default function App() {
@@ -23,7 +23,7 @@ export default function App() {
                     <Route path="/apod" element={<ApodPage />} />
                     <Route path="/mars" element={<MarsPage />} />
                     {/*<Route path="/neo" element={<NeoPage />} />*/}
-                    {/*<Route path="/earth" element={<EarthPage />} />*/}
+                    <Route path="/earth" element={<EarthPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>
