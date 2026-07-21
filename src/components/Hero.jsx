@@ -2,6 +2,8 @@ import {useEffect, useMemo, useRef, useState} from "react";
 import {NavLink} from "react-router-dom";
 import { publicUrl } from "../utils/asset.js";
 
+const firstFrameSrc = (src) => `${src}#t=0.001`;
+
 export default function Hero() {
     const heroRef = useRef(null);
     const bgRef = useRef(null);
@@ -26,6 +28,8 @@ export default function Hero() {
     });
 
     const body = BODIES.find((b) => b.id === activeBody) ?? BODIES[0];
+    const [readyVideos, setReadyVideos] = useState({});
+    const videoReady = Boolean(readyVideos[body.id]);
 
     useEffect(() => {
         try {
@@ -140,7 +144,15 @@ export default function Hero() {
                                         <button
                                             key={b.id}
                                             type="button"
-                                            onClick={() => setActiveBody(b.id)}
+                                            onClick={() => {
+                                                if (b.id === activeBody) return;
+
+                                                setReadyVideos((current) => ({
+                                                    ...current,
+                                                    [b.id]: false,
+                                                }));
+                                                setActiveBody(b.id);
+                                            }}
                                             className={[
                                                 "px-4 py-2 rounded-full text-sm transition",
                                                 "focus:outline-none focus-visible:ring-2 focus-visible:ring-orbit-400/60",
@@ -179,27 +191,68 @@ export default function Hero() {
                         >
                             <div key={activeBody} className="animate-[swap_.45s_ease-in-out_both] motion-reduce:animate-none">
                                 {body.mediaType === "video" ? (
-                                    <video
-                                        key={body.src}
-                                        src={body.src}
-                                        autoPlay
-                                        loop
-                                        muted
-                                        playsInline
-                                        preload="auto"
-                                        poster={body.poster}
-                                        controls={false}
-                                        disablePictureInPicture
-                                        disableRemotePlayback
-                                        tabIndex={-1}
-                                        aria-hidden="true"
-                                        className={[
-                                            "w-full h-full object-contain select-none rounded-full pointer-events-none",
-                                            "transition-transform duration-700 ease-out",
-                                            "group-hover:scale-[1.03]",
-                                            "drop-shadow-[0_30px_90px_rgba(0,0,0,0.55)]",
-                                        ].join(" ")}
-                                    />
+                                    <div className="relative aspect-square">
+                                        <video
+                                            key={`${body.src}-animated`}
+                                            src={body.src}
+                                            autoPlay
+                                            loop
+                                            muted
+                                            playsInline
+                                            preload="auto"
+                                            poster={body.poster}
+                                            controls={false}
+                                            disablePictureInPicture
+                                            disableRemotePlayback
+                                            tabIndex={-1}
+                                            aria-hidden="true"
+                                            onCanPlay={() => {
+                                                setReadyVideos((current) => ({
+                                                    ...current,
+                                                    [body.id]: true,
+                                                }));
+                                            }}
+                                            className={[
+                                                "relative z-20 w-full h-full object-contain select-none rounded-full pointer-events-none",
+                                                "transition duration-700 ease-out",
+                                                "group-hover:scale-[1.03]",
+                                                "drop-shadow-[0_30px_90px_rgba(0,0,0,0.55)]",
+                                                videoReady ? "opacity-100" : "opacity-0",
+                                            ].join(" ")}
+                                        />
+
+                                        <video
+                                            key={`${body.src}-preview`}
+                                            src={firstFrameSrc(body.src)}
+                                            muted
+                                            playsInline
+                                            preload="metadata"
+                                            poster={body.poster}
+                                            controls={false}
+                                            disablePictureInPicture
+                                            disableRemotePlayback
+                                            tabIndex={-1}
+                                            aria-hidden="true"
+                                            className={[
+                                                "absolute inset-0 z-10 w-full h-full object-contain select-none rounded-full pointer-events-none",
+                                                "transition duration-700 ease-out",
+                                                "group-hover:scale-[1.03]",
+                                                "drop-shadow-[0_30px_90px_rgba(0,0,0,0.55)]",
+                                                videoReady ? "opacity-0" : "opacity-100",
+                                            ].join(" ")}
+                                        />
+
+                                        <div
+                                            className={[
+                                                "absolute inset-0 z-0 rounded-full bg-space-900/40",
+                                                "bg-[radial-gradient(circle_at_38%_32%,rgba(255,255,255,0.30),transparent_18%),radial-gradient(circle_at_50%_52%,rgba(95,140,255,0.22),rgba(7,10,16,0.88)_66%,rgba(0,0,0,0.96)_100%)]",
+                                                "transition duration-700 ease-out",
+                                                "group-hover:scale-[1.03]",
+                                                "drop-shadow-[0_30px_90px_rgba(0,0,0,0.55)]",
+                                                videoReady ? "opacity-0" : "opacity-100",
+                                            ].join(" ")}
+                                        />
+                                    </div>
                                 ) : (
                                     <img
                                         src={body.src}
