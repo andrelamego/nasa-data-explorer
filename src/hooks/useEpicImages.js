@@ -5,13 +5,13 @@ import { epicApi } from "../services/epicApi.js";
 const IMAGE_CACHE_TTL = 1000 * 60 * 60 * 12;
 const DATES_CACHE_TTL = 1000 * 60 * 60 * 24;
 
-export const useEpicImages = (collection, selectedDate = null) => {
+export const useEpicImages = (collection, selectedDate = null, loadDates = true) => {
     const [images, setImages] = useState([]);
     const [availableDates, setAvailableDates] = useState([]);
     const [source, setSource] = useState(null);
     const [datesSource, setDatesSource] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [datesLoading, setDatesLoading] = useState(true);
+    const [datesLoading, setDatesLoading] = useState(loadDates);
     const [error, setError] = useState(null);
     const [datesError, setDatesError] = useState(null);
 
@@ -84,9 +84,14 @@ export const useEpicImages = (collection, selectedDate = null) => {
     };
 
     useEffect(() => {
+        if (!loadDates) {
+            setDatesLoading(false);
+            return;
+        }
+
         fetchAvailableDates();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [datesCacheKey]);
+    }, [datesCacheKey, loadDates]);
 
     useEffect(() => {
         fetchImages();
