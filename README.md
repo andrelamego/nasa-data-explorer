@@ -19,10 +19,22 @@ and data. The application features a modern, space-themed interface with smooth 
     - Automatic aspect ratio detection for optimal display
     - Copyright information display
     - Direct links to HD versions
+- **Mars imagery**: Browse Mars-related images by rover, camera and date/sol controls
+    - Tries the archived NASA Mars Rover Photos API first
+    - Falls back to the official NASA Image and Video Library when the rover endpoint is unavailable
+    - Supports pagination, loading states, empty states and local response caching
+
+### NASA API Opportunities
+
+- **APOD**: daily astronomy storytelling, date search, random galleries and video thumbnails
+- **NASA Image and Video Library**: searchable NASA media galleries by query, media type, center and year
+- **Asteroids NeoWs**: near-Earth object feeds, asteroid lookup and browse views
+- **DONKI**: space weather dashboards for solar flares, CMEs, geomagnetic storms and notifications
+- **EPIC**: Earth imagery captured by DSCOVR's Earth Polychromatic Imaging Camera
+- **TechTransfer**: searchable NASA patents, software and spinoff technologies
 
 ### Planned Features
 
-- **Mars Rover Photos**: Browse images captured by Mars rovers
 - **NEO (Near Earth Objects)**: Track asteroids and comets near Earth
 - **Earth Imagery**: View satellite images of Earth
 
