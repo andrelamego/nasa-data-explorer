@@ -104,7 +104,7 @@ export default function Hero() {
 
             <div className="relative mx-auto max-w-7xl px-6 w-full pt-24">
                 <div className="grid items-center gap-16 lg:grid-cols-2">
-                    {/* ================= LEFT TEXT ================= */}
+                    {/* left */}
                     <div>
                         <p className="font-mono text-sm text-stellar-300/90 opacity-0 animate-[fadeUp_.7s_ease-out_both] motion-reduce:animate-none">
                             NASA Data Explorer
@@ -169,7 +169,7 @@ export default function Hero() {
                         </div>
                     </div>
 
-                    {/* ================= RIGHT BODY ================= */}
+                    {/* right */}
                     <div className="relative flex justify-center lg:justify-end">
                         <div
                             ref={moonWrapRef}
@@ -177,7 +177,6 @@ export default function Hero() {
                          opacity-0 animate-[moonIn_.9s_ease-out_both] [animation-delay:180ms]
                          motion-reduce:animate-none"
                         >
-                            {/* Crossfade suave ao trocar */}
                             <div key={activeBody} className="animate-[swap_.45s_ease-in-out_both] motion-reduce:animate-none">
                                 {body.mediaType === "video" ? (
                                     <video

@@ -4,7 +4,7 @@ import MainLayout from "./layouts/MainLayout";
 
 import HomePage from "./pages/HomePage";
 import ApodPage from "./pages/ApodPage";
-// import MarsPage from "./pages/MarsPage";
+import MarsPage from "./pages/MarsPage";
 // import NeoPage from "./pages/NeoPage";
 // import EarthPage from "./pages/EarthPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -21,7 +21,7 @@ export default function App() {
 
                 <Route element={<MainLayout />}>
                     <Route path="/apod" element={<ApodPage />} />
-                    {/*<Route path="/mars" element={<MarsPage />} />*/}
+                    <Route path="/mars" element={<MarsPage />} />
                     {/*<Route path="/neo" element={<NeoPage />} />*/}
                     {/*<Route path="/earth" element={<EarthPage />} />*/}
                 </Route>
